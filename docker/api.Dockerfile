@@ -13,6 +13,7 @@ COPY package.json package-lock.json ./
 COPY apps/api/package.json apps/api/package.json
 RUN npm ci --workspace @stockflow/api --include-workspace-root --omit=dev && npm cache clean --force
 COPY --from=build /app/apps/api/dist apps/api/dist
+COPY database database
 USER node
 EXPOSE 4000
-CMD ["node", "apps/api/dist/index.js"]
+CMD ["sh", "-c", "node apps/api/dist/scripts/migrate.js && node apps/api/dist/index.js"]
