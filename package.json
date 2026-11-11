@@ -12,6 +12,8 @@
   },
   "scripts": {
     "dev:api": "npm run dev -w @stockflow/api",
+    "dev:web": "npm run dev -w @stockflow/web",
+    "build:web": "npm run build -w @stockflow/web",
     "build:api": "npm run build -w @stockflow/api",
     "db:migrate": "npm run db:migrate -w @stockflow/api",
     "typecheck": "npm run typecheck --workspaces --if-present",
