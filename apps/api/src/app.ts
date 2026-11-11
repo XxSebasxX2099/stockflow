@@ -1,6 +1,8 @@
 import cors from 'cors'
-import express, { type ErrorRequestHandler } from 'express'
+import express from 'express'
 import { env } from './config/env.js'
+import { errorHandler, notFoundHandler } from './middleware/error.middleware.js'
+import { productRouter } from './modules/products/product.routes.js'
 import { healthRouter } from './routes/health.routes.js'
 
 export function createApp() {
@@ -14,19 +16,9 @@ export function createApp() {
   app.use(express.json({ limit: '100kb' }))
 
   app.use('/api/health', healthRouter)
+  app.use('/api/products', productRouter)
 
-  app.use((_req, res) => {
-    res.status(404).json({
-      error: { message: 'Ruta no encontrada' },
-    })
-  })
-
-  const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
-    console.error('Error interno en la API:', error)
-    res.status(500).json({
-      error: { message: 'Error interno del servidor' },
-    })
-  }
+  app.use(notFoundHandler)
   app.use(errorHandler)
 
   return app
