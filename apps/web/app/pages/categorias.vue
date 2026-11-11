@@ -1,3 +1,7 @@
 <template>
-  <h1 class="text-2xl font-semibold">categorias</h1>
+  <PagePlaceholder
+    title="Categorías"
+    description="Organiza los productos por tipo."
+    detail="Aquí aparecerán las categorías y el formulario para crear una nueva."
+  />
 </template>

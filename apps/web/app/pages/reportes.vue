@@ -1,3 +1,7 @@
 <template>
-  <h1 class="text-2xl font-semibold">reportes</h1>
+  <PagePlaceholder
+    title="Reporte de inventario"
+    description="Existencias actuales de todo el almacén."
+    detail="Aquí aparecerá el reporte general con la existencia de cada producto."
+  />
 </template>
