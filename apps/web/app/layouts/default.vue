@@ -28,8 +28,8 @@ const grupos = [
 ]
 
 const linkClase =
-  'relative block px-6 py-2.5 text-white/70 hover:bg-tinta-claro hover:text-white focus-visible:outline-montacargas before:absolute before:left-0 before:top-0 before:h-full before:w-1'
-const activoClase = 'bg-tinta-claro text-white before:bg-montacargas'
+  'block px-6 py-2.5 text-white/70 hover:bg-tinta-claro hover:text-white focus-visible:outline-montacargas'
+const activoClase = 'bg-tinta-claro text-white shadow-[inset_4px_0_0_0_#f2b705]'
 </script>
 
 <template>
