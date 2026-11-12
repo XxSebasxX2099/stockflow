@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const tareas = [
   {
-    to: '/movimientos',
+    to: '/movements',
     titulo: 'Registrar una entrada o salida',
     texto: 'Suma la mercancía que llegó o descuenta la que salió.',
   },
@@ -11,12 +11,12 @@ const tareas = [
     texto: 'Revisa el historial de movimientos de cada producto.',
   },
   {
-    to: '/alertas',
+    to: '/alerts',
     titulo: 'Ver alertas de stock',
     texto: 'Encuentra los productos que llegaron a su nivel mínimo.',
   },
   {
-    to: '/productos',
+    to: '/products',
     titulo: 'Revisar el catálogo',
     texto: 'Consulta los productos y categorías, o da de alta uno nuevo.',
   },

@@ -7,22 +7,22 @@ const grupos = [
   {
     titulo: 'Catálogo',
     links: [
-      { to: '/productos', label: 'Productos' },
-      { to: '/categorias', label: 'Categorías' },
+      { to: '/products', label: 'Productos' },
+      { to: '/categories', label: 'Categorías' },
     ],
   },
   {
     titulo: 'Movimientos',
     links: [
-      { to: '/movimientos', label: 'Entradas y salidas' },
+      { to: '/movements', label: 'Entradas y salidas' },
       { to: '/kardex', label: 'Kardex' },
     ],
   },
   {
     titulo: 'Control',
     links: [
-      { to: '/reportes', label: 'Reporte de inventario' },
-      { to: '/alertas', label: 'Alertas' },
+      { to: '/reports', label: 'Reporte de inventario' },
+      { to: '/alerts', label: 'Alertas' },
     ],
   },
 ]
