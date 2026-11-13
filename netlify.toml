@@ -1,0 +1,12 @@
+[build]
+  command = "npm run generate:web"
+  publish = "apps/web/.output/public"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NUXT_PUBLIC_API_BASE = "https://stockflow-api-3k0g.onrender.com"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
