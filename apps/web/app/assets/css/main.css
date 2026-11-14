@@ -11,6 +11,7 @@
   --color-acero: #4f5f63;
   --color-linea: #c4c9c1;
   --color-montacargas: #f2b705;
+  --color-alerta: #a3261b;
 }
 
 @layer base {
@@ -64,5 +65,25 @@
 
   .btn-secundario:hover {
     background-color: var(--color-papel);
+  }
+
+  .etiqueta {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+
+  .campo {
+    width: 100%;
+    border: 1px solid var(--color-acero);
+    border-radius: 4px;
+    background-color: #ffffff;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-tinta);
+  }
+
+  .btn-primario:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 }
