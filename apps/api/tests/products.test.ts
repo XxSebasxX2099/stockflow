@@ -19,8 +19,17 @@ describe('Validaciones de productos', () => {
   })
 
   it('PATCH /api/products/:id no deja cambiar el stock directo', async () => {
-    const response = await request(app).patch('/api/products/1').send({ stock: 100 })
+    const response = await request(app).patch('/api/products/1').send({ name: 'Lápiz', stock: 100 })
     expect(response.status).toBe(400)
+    expect(response.body.error.details[0].message).toBe('Campo no permitido: stock')
+  })
+
+  it('POST /api/products rechaza campos que no existen', async () => {
+    const response = await request(app)
+      .post('/api/products')
+      .send({ sku: 'LAP-001', name: 'Lápiz', category_id: 1, color: 'rojo' })
+    expect(response.status).toBe(400)
+    expect(response.body.error.details[0].message).toBe('Campo no permitido: color')
   })
 
   it('GET /api/products/abc responde 400 por id inválido', async () => {
