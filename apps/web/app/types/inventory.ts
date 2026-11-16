@@ -1,3 +1,5 @@
+import type { st } from "vue-router/dist/index-C9OR5_k_.js"
+
 export interface Category {
   id: number
   name: string
@@ -26,4 +28,9 @@ export interface ProductInput {
   description: string
   category_id: number
   min_stock: number
+}
+
+export interface CategoryInput {
+  name: string
+  description: string
 }

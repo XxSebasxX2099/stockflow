@@ -1,17 +1,24 @@
 import { z } from 'zod'
+import { rejectUnknownFields } from '../../shared/validation.js'
 
 export const categoryIdSchema = z.coerce.number().int().positive()
 
-export const createCategorySchema = z.object({
-  name: z.string().trim().min(2).max(80),
-  description: z.string().trim().max(255).default(''),
-})
+export const createCategorySchema = z.strictObject(
+  {
+    name: z.string().trim().min(2).max(80),
+    description: z.string().trim().max(255).default(''),
+  },
+  { error: rejectUnknownFields },
+)
 
 export const updateCategorySchema = z
-  .object({
-    name: z.string().trim().min(2).max(80),
-    description: z.string().trim().max(255),
-  })
+  .strictObject(
+    {
+      name: z.string().trim().min(2).max(80),
+      description: z.string().trim().max(255),
+    },
+    { error: rejectUnknownFields },
+  )
   .partial()
   .refine((data) => Object.keys(data).length > 0, {
     message: 'Envía al menos un campo para actualizar',

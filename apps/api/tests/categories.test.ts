@@ -29,4 +29,20 @@ describe('Validaciones de categorías', () => {
 
     expect(response.status).toBe(400)
   })
+
+  it('POST /api/categories rechaza campos que no existen', async () => {
+    const response = await request(app)
+      .post('/api/categories')
+      .send({ name: 'Limpieza', color: 'rojo' })
+
+    expect(response.status).toBe(400)
+    expect(JSON.stringify(response.body)).toContain('Campo no permitido: color')
+  })
+
+  it('PATCH /api/categories/:id rechaza campos que no existen', async () => {
+    const response = await request(app).patch('/api/categories/1').send({ color: 'rojo' })
+
+    expect(response.status).toBe(400)
+    expect(JSON.stringify(response.body)).toContain('Campo no permitido: color')
+  })
 })
