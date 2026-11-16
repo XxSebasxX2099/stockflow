@@ -16,6 +16,7 @@
     "build:web": "npm run build -w @stockflow/web",
     "generate:web": "npm run generate -w @stockflow/web",    "build:api": "npm run build -w @stockflow/api",
     "db:migrate": "npm run db:migrate -w @stockflow/api",
+    "db:seed": "npm run db:seed -w @stockflow/api",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "docker:up": "docker compose up -d --build",
