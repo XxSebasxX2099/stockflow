@@ -61,7 +61,7 @@ async function seed() {
     for (const product of products) {
       const { rows } = await client.query<{ id: number }>(
         `INSERT INTO products (sku, name, description, category_id, stock, min_stock, active)
-         VALUES ($1, $2, $3, (SELECT id FROM categories WHERE name = $4), $5, $6, $7)
+         VALUES ($1, $2, $3, (SELECT id FROM categories WHERE LOWER(name) = LOWER($4)), $5, $6, $7)
          ON CONFLICT DO NOTHING
          RETURNING id`,
         [
