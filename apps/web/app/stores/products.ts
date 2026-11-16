@@ -9,15 +9,19 @@ export const useProductsStore = defineStore('products', () => {
   const loading = ref(false)
   const error = ref('')
 
+  let lastRequest = 0
+
   async function load(search = '') {
+    const request = ++lastRequest
     loading.value = true
     error.value = ''
     try {
-      items.value = await api.get<Product[]>('/products', { search: search || undefined })
+      const result = await api.get<Product[]>('/products', { search: search || undefined })
+      if (request === lastRequest) items.value = result
     } catch (err) {
-      error.value = readableError(err)
+      if (request === lastRequest) error.value = readableError(err)
     } finally {
-      loading.value = false
+      if (request === lastRequest) loading.value = false
     }
   }
 
