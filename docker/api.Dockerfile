@@ -16,4 +16,4 @@ COPY --from=build /app/apps/api/dist apps/api/dist
 COPY database database
 USER node
 EXPOSE 4000
-CMD ["sh", "-c", "node apps/api/dist/scripts/migrate.js && node apps/api/dist/index.js"]
+CMD ["sh", "-c", "node apps/api/dist/scripts/migrate.js && node apps/api/dist/scripts/ensure-admin.js && node apps/api/dist/index.js"]
