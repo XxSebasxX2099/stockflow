@@ -5,10 +5,12 @@ import type { LoginInput } from './auth.schema.js'
 import { signToken } from './auth.token.js'
 
 const INVALID_LOGIN = 'Correo o contraseña incorrectos'
+const UNKNOWN_USER_HASH = '$2b$10$lqZUn89oPMdOcGRymqzm4.JB926a2uAMnzNBRegYZTbIYEstZI25G'
 
 export async function login(data: LoginInput) {
   const user = await authRepository.findByEmail(data.email)
-  if (!user || !(await verifyPassword(data.password, user.password_hash))) {
+  const passwordMatches = await verifyPassword(data.password, user?.password_hash ?? UNKNOWN_USER_HASH)
+  if (!user || !passwordMatches) {
     throw new AppError(401, INVALID_LOGIN)
   }
 
