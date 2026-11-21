@@ -13,12 +13,12 @@ export const useMovementsStore = defineStore('movements', () => {
 
   let lastRequest = 0
 
-  async function load(productId: number, type?: MovementType) {
+    async function load(productId?: number, type?: MovementType) {
     const request = ++lastRequest
     loading.value = true
     error.value = ''
     try {
-      const data = await api.get<Movement[]>('/movements', {
+        const data = await api.get<Movement[]>('/movements', {
         product_id: productId,
         type,
         limit: LIMIT,
