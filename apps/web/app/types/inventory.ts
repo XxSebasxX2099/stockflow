@@ -34,3 +34,27 @@ export interface CategoryInput {
   name: string
   description: string
 }
+
+export type MovementType = 'entrada' | 'salida'
+
+export interface Movement {
+  id: number
+  product_id: number
+  product_sku: string
+  product_name: string
+  user_id: number
+  user_name: string
+  type: MovementType
+  quantity: number
+  note: string
+  created_at: string
+  balance: number
+}
+
+export interface MovementInput {
+  product_id: number
+  user_id: number
+  type: MovementType
+  quantity: number
+  note?: string
+}
