@@ -8,7 +8,6 @@ const typeSchema = z.enum(movementTypes, { error: 'El tipo debe ser entrada o sa
 export const createMovementSchema = z.strictObject(
   {
     product_id: z.number().int().positive(),
-    user_id: z.number().int().positive(),
     type: typeSchema,
     quantity: z.number().int().positive().max(100000),
     note: z.string().trim().max(255).default(''),
