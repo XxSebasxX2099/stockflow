@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useAuthStore } from '~/stores/auth'
 import { useProductsStore } from '~/stores/products'
 import type { Product } from '~/types/inventory'
 
+const auth = useAuthStore()
 const store = useProductsStore()
 
 const showForm = ref(false)
@@ -39,7 +41,7 @@ function isLow(product: Product) {
       description="Consulta el catálogo y da de alta productos nuevos."
     >
       <template #actions>
-        <button v-if="!showForm" type="button" class="btn-primario" @click="openForm">
+        <button v-if="auth.isAdmin && !showForm" type="button" class="btn-primario" @click="openForm">
           Nuevo producto
         </button>
       </template>
@@ -73,7 +75,7 @@ function isLow(product: Product) {
         {{ search ? 'Ningún producto coincide' : 'Todavía no hay productos' }}
       </p>
       <p class="mt-2 text-acero">
-        {{ search ? 'Prueba con otro nombre o SKU.' : 'Usa el botón Nuevo producto para dar de alta el primero.' }}
+        {{ search ? 'Prueba con otro nombre o SKU.' : auth.isAdmin ? 'Usa el botón Nuevo producto para dar de alta el primero.' : 'El administrador todavía no da de alta productos.' }}
       </p>
     </div>
 
