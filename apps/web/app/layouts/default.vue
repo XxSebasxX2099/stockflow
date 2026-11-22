@@ -1,7 +1,16 @@
 <script setup lang="ts">
+import { useAuthStore } from '~/stores/auth'
 import { useUiStore } from '~/stores/ui'
+import { roleLabels } from '~/types/auth'
 
 const ui = useUiStore()
+const auth = useAuthStore()
+
+async function logout() {
+  ui.menuOpen = false
+  auth.logout()
+  await navigateTo('/login')
+}
 
 const grupos = [
   {
@@ -95,6 +104,18 @@ const activoClase = 'bg-tinta-claro text-white shadow-[inset_4px_0_0_0_#f2b705]'
           </NuxtLink>
         </div>
       </nav>
+
+      <div v-if="auth.user" class="border-t border-white/15 px-6 py-5">
+        <p class="font-semibold text-white">{{ auth.user.name }}</p>
+        <p class="text-sm text-white/60">{{ roleLabels[auth.user.role] }}</p>
+        <button
+          type="button"
+          class="mt-3 rounded-sm border border-white/30 px-3 py-1.5 text-sm text-white hover:bg-tinta-claro focus-visible:outline-montacargas"
+          @click="logout"
+        >
+          Cerrar sesión
+        </button>
+      </div>
     </aside>
 
     <main class="min-w-0 flex-1 px-5 py-8 md:px-12 md:py-12">
