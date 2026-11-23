@@ -1,3 +1,5 @@
+import { useAuthStore } from '~/stores/auth'
+
 interface ApiResponse<T> {
   data: T
 }
@@ -8,23 +10,40 @@ interface ApiErrorBody {
   }
 }
 
+type Method = 'GET' | 'POST' | 'PATCH'
+
 export function useApi() {
   const config = useRuntimeConfig()
   const baseURL = `${String(config.public.apiBase).replace(/\/$/, '')}/api`
 
-  async function get<T>(path: string, query?: Record<string, string | number | undefined>) {
-    const response = await $fetch<ApiResponse<T>>(path, { baseURL, query })
-    return response.data
+  async function request<T>(path: string, method: Method, options: { body?: object; query?: object } = {}) {
+    const auth = useAuthStore()
+    const headers: Record<string, string> = {}
+    if (auth.token) headers.Authorization = `Bearer ${auth.token}`
+
+    try {
+      const response = await $fetch<ApiResponse<T>>(path, { baseURL, method, headers, ...options })
+      return response.data
+    } catch (error) {
+      const status = (error as { status?: number }).status
+      if (status === 401 && path !== '/auth/login' && auth.token) {
+        auth.logout()
+        await navigateTo({ path: '/login', query: { expired: '1' } })
+      }
+      throw error
+    }
   }
 
-  async function post<T>(path: string, body: object) {
-    const response = await $fetch<ApiResponse<T>>(path, { baseURL, method: 'POST', body })
-    return response.data
+  function get<T>(path: string, query?: Record<string, string | number | undefined>) {
+    return request<T>(path, 'GET', { query })
   }
 
-  async function patch<T>(path: string, body: object) {
-    const response = await $fetch<ApiResponse<T>>(path, { baseURL, method: 'PATCH', body })
-    return response.data
+  function post<T>(path: string, body: object) {
+    return request<T>(path, 'POST', { body })
+  }
+
+  function patch<T>(path: string, body: object) {
+    return request<T>(path, 'PATCH', { body })
   }
 
   return { get, post, patch }

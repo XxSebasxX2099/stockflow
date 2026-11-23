@@ -13,8 +13,7 @@ const movements = useMovementsStore()
 const saving = ref(false)
 const error = ref('')
 
-// Temporal: mientras no haya pantalla de login, quien registra se elige a mano.
-// Cuando exista la sesión, se quita este campo y el usuario sale del token.
+const MAX_QUANTITY = 10000
 const users = [
   { id: 1, name: 'Administrador' },
   { id: 2, name: 'Almacenista' },
@@ -41,6 +40,9 @@ function validate() {
   if (!form.product_id) return 'Elige un producto.'
   if (!Number.isInteger(form.quantity) || form.quantity < 1) {
     return 'La cantidad debe ser un número entero de 1 en adelante.'
+  }
+  if (form.quantity > MAX_QUANTITY) {
+    return `La cantidad no puede ser mayor a ${MAX_QUANTITY}.`
   }
   return ''
 }
@@ -111,6 +113,7 @@ async function submit() {
           class="campo"
           type="number"
           min="1"
+          :max="MAX_QUANTITY"
           step="1"
         >
       </div>
