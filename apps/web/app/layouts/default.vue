@@ -12,7 +12,7 @@ async function logout() {
   await navigateTo('/login')
 }
 
-const grupos = [
+const baseGroups = [
   {
     titulo: 'Catálogo',
     links: [
@@ -35,6 +35,12 @@ const grupos = [
     ],
   },
 ]
+
+const grupos = computed(() =>
+  auth.isAdmin
+    ? [...baseGroups, { titulo: 'Administración', links: [{ to: '/users', label: 'Usuarios' }] }]
+    : baseGroups,
+)
 
 const linkClase =
   'block px-6 py-2.5 text-white/70 hover:bg-tinta-claro hover:text-white focus-visible:outline-montacargas'
