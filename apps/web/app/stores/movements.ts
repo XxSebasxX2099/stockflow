@@ -13,7 +13,7 @@ export const useMovementsStore = defineStore('movements', () => {
 
   let lastRequest = 0
 
-  async function load(productId: number, type?: MovementType) {
+  async function load(productId?: number, type?: MovementType) {
     const request = ++lastRequest
     loading.value = true
     error.value = ''
