@@ -1,12 +1,9 @@
 import { pool } from '../db.js'
-
-// Usuarios de prueba. La contraseña es un marcador: no sirve para iniciar sesión.
-// Cuando exista el login, aquí se pondrá el hash real.
-const PLACEHOLDER_HASH = 'sin-contrasena-definida'
+import { hashPassword } from '../modules/auth/auth.password.js'
 
 const users = [
-  { name: 'Administrador', email: 'admin@stockflow.test', role: 'admin' },
-  { name: 'Almacenista', email: 'almacen@stockflow.test', role: 'almacenista' },
+  { name: 'Administrador', email: 'admin@stockflow.test', password: 'admin12345', role: 'admin' },
+  { name: 'Almacenista', email: 'almacen@stockflow.test', password: 'almacen12345', role: 'almacenista' },
 ]
 
 const categories = [
@@ -47,8 +44,9 @@ async function seed() {
     const userIds = new Map<string, number>()
     for (const user of users) {
       await client.query(
-        'INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING',
-        [user.name, user.email, PLACEHOLDER_HASH, user.role],
+        `INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash`,
+        [user.name, user.email, await hashPassword(user.password), user.role],
       )
       const { rows } = await client.query<{ id: number }>('SELECT id FROM users WHERE email = $1', [user.email])
       userIds.set(user.role, rows[0].id)
