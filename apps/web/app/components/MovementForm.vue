@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useAuthStore } from '~/stores/auth'
 import { useMovementsStore } from '~/stores/movements'
 import { useProductsStore } from '~/stores/products'
 import type { Movement, MovementType } from '~/types/inventory'
@@ -7,24 +8,20 @@ const emit = defineEmits<{
   saved: [movement: Movement]
 }>()
 
+const auth = useAuthStore()
 const products = useProductsStore()
 const movements = useMovementsStore()
 
 const saving = ref(false)
 const error = ref('')
 
-const MAX_QUANTITY = 10000
-const users = [
-  { id: 1, name: 'Administrador' },
-  { id: 2, name: 'Almacenista' },
-]
+const MAX_QUANTITY = 100000
 
 const form = reactive({
   product_id: 0,
   type: 'entrada' as MovementType,
   quantity: 1,
   note: '',
-  user_id: 1,
 })
 
 const activeProducts = computed(() => products.items.filter((product) => product.active))
@@ -55,7 +52,6 @@ async function submit() {
   try {
     const movement = await movements.register({
       product_id: form.product_id,
-      user_id: form.user_id,
       type: form.type,
       quantity: form.quantity,
       note: form.note.trim() || undefined,
@@ -118,14 +114,7 @@ async function submit() {
         >
       </div>
 
-      <div>
-        <label class="etiqueta" for="movement-user">Quién lo registra</label>
-        <select id="movement-user" v-model.number="form.user_id" class="campo">
-          <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
-        </select>
-      </div>
-
-      <div>
+      <div class="md:col-span-2">
         <label class="etiqueta" for="movement-note">Nota (opcional)</label>
         <input
           id="movement-note"
@@ -137,6 +126,10 @@ async function submit() {
         >
       </div>
     </div>
+
+    <p v-if="auth.user" class="mt-5 text-sm text-acero">
+      Se registrará a nombre de {{ auth.user.name }}.
+    </p>
 
     <p v-if="error" class="mt-5 font-semibold text-alerta" role="alert">{{ error }}</p>
 

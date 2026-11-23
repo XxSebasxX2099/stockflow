@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useAuthStore } from '~/stores/auth'
 import { useCategoriesStore } from '~/stores/categories'
 import type { Category } from '~/types/inventory'
 
+const auth = useAuthStore()
 const store = useCategoriesStore()
 
 const showForm = ref(false)
@@ -53,7 +55,7 @@ function onSaved(category: Category, created: boolean) {
       description="Organiza los productos por tipo."
     >
       <template #actions>
-        <button v-if="!showForm" type="button" class="btn-primario" @click="openNew">
+        <button v-if="auth.isAdmin && !showForm" type="button" class="btn-primario" @click="openNew">
           Nueva categoría
         </button>
       </template>
@@ -93,7 +95,7 @@ function onSaved(category: Category, created: boolean) {
         {{ search ? 'Ninguna categoría coincide' : 'Todavía no hay categorías' }}
       </p>
       <p class="mt-2 text-acero">
-        {{ search ? 'Prueba con otro nombre.' : 'Usa el botón Nueva categoría para crear la primera.' }}
+        {{ search ? 'Prueba con otro nombre.' : auth.isAdmin ? 'Usa el botón Nueva categoría para crear la primera.' : 'El administrador todavía no crea categorías.' }}
       </p>
     </div>
 
@@ -118,7 +120,7 @@ function onSaved(category: Category, created: boolean) {
               {{ category.product_count }}
             </td>
             <td class="px-5 py-3 text-right">
-              <button type="button" class="font-semibold underline" @click="openEdit(category)">
+              <button v-if="auth.isAdmin" type="button" class="font-semibold underline" @click="openEdit(category)">
                 Editar<span class="sr-only"> {{ category.name }}</span>
               </button>
             </td>

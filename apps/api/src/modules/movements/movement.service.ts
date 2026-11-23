@@ -7,9 +7,9 @@ export function listMovements(filters: ListMovementsFilters) {
   return movementRepository.findAll(filters)
 }
 
-export async function registerMovement(data: CreateMovementInput) {
+export async function registerMovement(data: CreateMovementInput, userId: number) {
   const id = await withTransaction(async (client) => {
-    if (!(await movementRepository.userExists(client, data.user_id))) {
+    if (!(await movementRepository.userExists(client, userId))) {
       throw new AppError(404, 'Usuario no encontrado')
     }
 
@@ -27,7 +27,7 @@ export async function registerMovement(data: CreateMovementInput) {
     }
 
     await movementRepository.updateStock(client, product.id, newStock)
-    return movementRepository.insert(client, data)
+    return movementRepository.insert(client, data, userId)
   })
 
   const movement = await movementRepository.findById(id)

@@ -79,12 +79,12 @@ export async function updateStock(client: PoolClient, productId: number, stock: 
   await client.query('UPDATE products SET stock = $1, updated_at = NOW() WHERE id = $2', [stock, productId])
 }
 
-export async function insert(client: PoolClient, data: CreateMovementInput) {
+export async function insert(client: PoolClient, data: CreateMovementInput, userId: number) {
   const { rows } = await client.query<{ id: number }>(
     `INSERT INTO stock_movements (product_id, user_id, type, quantity, note)
      VALUES ($1, $2, $3, $4, $5)
      RETURNING id`,
-    [data.product_id, data.user_id, data.type, data.quantity, data.note],
+    [data.product_id, userId, data.type, data.quantity, data.note],
   )
   return rows[0].id
 }

@@ -10,6 +10,6 @@ export async function list(req: Request, res: Response) {
 
 export async function create(req: Request, res: Response) {
   const data = createMovementSchema.parse(req.body)
-  const movement = await movementService.registerMovement(data)
+  const movement = await movementService.registerMovement(data, req.user!.id)
   res.status(201).json({ data: movement })
 }

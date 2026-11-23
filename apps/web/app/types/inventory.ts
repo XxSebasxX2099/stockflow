@@ -53,7 +53,6 @@ export interface Movement {
 
 export interface MovementInput {
   product_id: number
-  user_id: number
   type: MovementType
   quantity: number
   note?: string
