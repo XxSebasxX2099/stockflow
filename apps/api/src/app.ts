@@ -4,9 +4,11 @@ import { env } from './config/env.js'
 import { errorHandler, notFoundHandler } from './middleware/error.middleware.js'
 import { authRouter } from './modules/auth/auth.routes.js'
 import { productRouter } from './modules/products/product.routes.js'
+import { alertRouter } from './modules/alerts/alert.routes.js'
 import { categoryRouter } from './modules/categories/category.routes.js'
 import { movementRouter } from './modules/movements/movement.routes.js'
 import { healthRouter } from './routes/health.routes.js'
+import { requireAuth } from './middleware/auth.middleware.js'
 
 export function createApp() {
   const app = express()
@@ -21,6 +23,7 @@ export function createApp() {
   app.use('/api/health', healthRouter)
   app.use('/api/auth', authRouter)
   app.use('/api/products', productRouter)
+  app.use('/api/alerts', requireAuth, alertRouter)
   app.use('/api/categories', categoryRouter)
   app.use('/api/movements', movementRouter)
 
