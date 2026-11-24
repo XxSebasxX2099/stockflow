@@ -99,7 +99,7 @@ async function submit() {
           v-model="form.password"
           class="campo"
           type="password"
-          maxlength="100"
+          maxlength="72"
           autocomplete="new-password"
         >
       </div>
