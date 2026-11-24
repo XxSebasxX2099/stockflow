@@ -28,6 +28,15 @@ describe('Usuarios', () => {
     expect(response.body.error.details[0].message).toBe('La contraseña debe tener al menos 8 caracteres')
   })
 
+  it('POST /api/users rechaza una contraseña de más de 72 caracteres', async () => {
+    const response = await request(app)
+      .post('/api/users')
+      .set('Authorization', adminAuth)
+      .send({ name: 'Juan', email: 'juan@stockflow.test', password: 'a'.repeat(73), role: 'almacenista' })
+    expect(response.status).toBe(400)
+    expect(response.body.error.details[0].message).toBe('La contraseña no puede pasar de 72 caracteres')
+  })
+
   it('POST /api/users rechaza un rol que no existe', async () => {
     const response = await request(app)
       .post('/api/users')
