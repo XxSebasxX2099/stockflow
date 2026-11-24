@@ -8,7 +8,9 @@ const roleSchema = z.enum(roles, { error: 'El rol debe ser admin o almacenista' 
 const passwordSchema = z
   .string()
   .min(8, 'La contraseña debe tener al menos 8 caracteres')
-  .max(100)
+  .refine((value) => Buffer.byteLength(value, 'utf8') <= 72, {
+    message: 'La contraseña no puede pasar de 72 caracteres',
+  })
 
 export const createUserSchema = z.strictObject(
   {
