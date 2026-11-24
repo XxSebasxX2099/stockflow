@@ -19,6 +19,9 @@ async function ensureAdmin() {
     console.log(`El administrador ${email} ya existe`)
     return
   }
+  if (Buffer.byteLength(password, 'utf8') > 72) {
+    throw new Error('ADMIN_PASSWORD no puede pasar de 72 caracteres')
+  }
 
   await pool.query(
     `INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, 'admin')`,

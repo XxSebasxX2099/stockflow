@@ -6,6 +6,7 @@ import { authRouter } from './modules/auth/auth.routes.js'
 import { productRouter } from './modules/products/product.routes.js'
 import { categoryRouter } from './modules/categories/category.routes.js'
 import { movementRouter } from './modules/movements/movement.routes.js'
+import { userRouter } from './modules/users/user.routes.js'
 import { healthRouter } from './routes/health.routes.js'
 
 export function createApp() {
@@ -23,6 +24,7 @@ export function createApp() {
   app.use('/api/products', productRouter)
   app.use('/api/categories', categoryRouter)
   app.use('/api/movements', movementRouter)
+  app.use('/api/users', userRouter)
 
   app.use(notFoundHandler)
   app.use(errorHandler)
