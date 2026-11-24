@@ -57,3 +57,15 @@ export interface MovementInput {
   quantity: number
   note?: string
 }
+export type AlertLevel = 'agotado' | 'bajo'
+
+export interface StockAlert {
+  id: number
+  sku: string
+  name: string
+  category_name: string
+  stock: number
+  min_stock: number
+  missing: number
+  level: AlertLevel
+}
