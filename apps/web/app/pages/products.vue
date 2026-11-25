@@ -7,30 +7,68 @@ const auth = useAuthStore()
 const store = useProductsStore()
 
 const showForm = ref(false)
+const editing = ref<Product | null>(null)
 const search = ref('')
 const notice = ref('')
+const actionError = ref('')
+const changingId = ref<number | null>(null)
 
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 
 onMounted(() => store.load())
+
+onBeforeUnmount(() => clearTimeout(searchTimer))
 
 watch(search, (value) => {
   clearTimeout(searchTimer)
   searchTimer = setTimeout(() => store.load(value.trim()), 300)
 })
 
-function openForm() {
+function openNew() {
   notice.value = ''
+  actionError.value = ''
+  editing.value = null
   showForm.value = true
 }
 
-function onSaved(product: Product) {
+function openEdit(product: Product) {
+  notice.value = ''
+  actionError.value = ''
+  editing.value = product
+  showForm.value = true
+  window.scrollTo({ top: 0 })
+}
+
+function closeForm() {
   showForm.value = false
-  notice.value = `Se dio de alta ${product.name} (${product.sku}).`
+  editing.value = null
+}
+
+function onSaved(product: Product, created: boolean) {
+  closeForm()
+  notice.value = created
+    ? `Se dio de alta ${product.name} (${product.sku}).`
+    : `Se guardaron los cambios de ${product.name} (${product.sku}).`
+}
+
+async function toggleActive(product: Product) {
+  notice.value = ''
+  actionError.value = ''
+  changingId.value = product.id
+  try {
+    const updated = await store.update(product.id, { active: !product.active })
+    notice.value = updated.active
+      ? `${updated.name} quedó activo.`
+      : `${updated.name} quedó inactivo. Ya no aparece en entradas y salidas ni en alertas.`
+  } catch (err) {
+    actionError.value = readableError(err)
+  } finally {
+    changingId.value = null
+  }
 }
 
 function isLow(product: Product) {
-  return product.stock <= product.min_stock
+  return product.min_stock > 0 && product.stock <= product.min_stock
 }
 </script>
 
@@ -38,19 +76,29 @@ function isLow(product: Product) {
   <div>
     <PageHeader
       title="Productos"
-      description="Consulta el catálogo y da de alta productos nuevos."
+      :description="auth.isAdmin ? 'Consulta el catálogo, da de alta productos y edita sus datos.' : 'Consulta el catálogo de productos.'"
     >
       <template #actions>
-        <button v-if="auth.isAdmin && !showForm" type="button" class="btn-primario" @click="openForm">
+        <button v-if="auth.isAdmin && !showForm" type="button" class="btn-primario" @click="openNew">
           Nuevo producto
         </button>
       </template>
     </PageHeader>
 
-    <ProductForm v-if="showForm" @saved="onSaved" @cancel="showForm = false" />
+    <ProductForm
+      v-if="showForm"
+      :key="editing?.id ?? 'nuevo'"
+      :product="editing"
+      @saved="onSaved"
+      @cancel="closeForm"
+    />
 
     <p v-if="notice" class="panel mb-6 border-l-4 border-l-montacargas px-5 py-3" role="status">
       {{ notice }}
+    </p>
+
+    <p v-if="actionError" class="panel mb-6 px-5 py-3 font-semibold text-alerta" role="alert">
+      {{ actionError }}
     </p>
 
     <div class="mb-5 max-w-sm">
@@ -80,7 +128,7 @@ function isLow(product: Product) {
     </div>
 
     <div v-else class="panel overflow-x-auto">
-      <table class="w-full min-w-[640px] text-left">
+      <table class="w-full min-w-[760px] text-left">
         <thead class="border-b border-linea text-sm text-acero">
           <tr>
             <th class="px-5 py-3 font-semibold">SKU</th>
@@ -89,6 +137,7 @@ function isLow(product: Product) {
             <th class="px-5 py-3 text-right font-semibold">Stock</th>
             <th class="px-5 py-3 text-right font-semibold">Mínimo</th>
             <th class="px-5 py-3 font-semibold">Estado</th>
+            <th v-if="auth.isAdmin" class="px-5 py-3"><span class="sr-only">Acciones</span></th>
           </tr>
         </thead>
         <tbody class="divide-y divide-linea">
@@ -114,6 +163,19 @@ function isLow(product: Product) {
                 Stock bajo
               </span>
               <span v-else>Disponible</span>
+            </td>
+            <td v-if="auth.isAdmin" class="whitespace-nowrap px-5 py-3 text-right">
+              <button type="button" class="font-semibold underline" @click="openEdit(product)">
+                Editar<span class="sr-only"> {{ product.name }}</span>
+              </button>
+              <button
+                type="button"
+                class="ml-4 font-semibold underline"
+                :disabled="changingId === product.id"
+                @click="toggleActive(product)"
+              >
+                {{ product.active ? 'Desactivar' : 'Activar' }}<span class="sr-only"> {{ product.name }}</span>
+              </button>
             </td>
           </tr>
         </tbody>
