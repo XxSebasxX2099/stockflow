@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { roles } from '../auth/auth.token.js'
-import { rejectUnknownFields } from '../../shared/validation.js'
+import { idParam, rejectUnknownFields } from '../../shared/validation.js'
 
-export const userIdSchema = z.coerce.number().int().positive()
+export const userIdSchema = idParam('El usuario no es válido')
 
 const roleSchema = z.enum(roles, { error: 'El rol debe ser admin o almacenista' })
 const passwordSchema = z

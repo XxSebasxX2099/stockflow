@@ -43,6 +43,13 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     return
   }
 
+  if (error?.code === '22003') {
+    res.status(400).json({
+      error: { message: 'Un número está fuera del rango permitido' },
+    })
+    return
+  }
+
   if (error?.code === '23503') {
     res.status(400).json({
       error: { message: 'El registro relacionado no existe' },
