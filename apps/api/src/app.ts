@@ -8,6 +8,7 @@ import { alertRouter } from './modules/alerts/alert.routes.js'
 import { categoryRouter } from './modules/categories/category.routes.js'
 import { movementRouter } from './modules/movements/movement.routes.js'
 import { userRouter } from './modules/users/user.routes.js'
+import { reportRouter } from './modules/reports/report.routes.js'
 import { healthRouter } from './routes/health.routes.js'
 import { requireAuth } from './middleware/auth.middleware.js'
 
@@ -28,6 +29,7 @@ export function createApp() {
   app.use('/api/categories', categoryRouter)
   app.use('/api/movements', movementRouter)
   app.use('/api/users', userRouter)
+  app.use('/api/reports', reportRouter)
 
   app.use(notFoundHandler)
   app.use(errorHandler)
