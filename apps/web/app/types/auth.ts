@@ -7,6 +7,25 @@ export interface SessionUser {
   role: Role
 }
 
+export interface ManagedUser extends SessionUser {
+  active: boolean
+  created_at: string
+}
+
+export interface NewUserInput {
+  name: string
+  email: string
+  password: string
+  role: Role
+}
+
+export interface UserChanges {
+  name?: string
+  role?: Role
+  active?: boolean
+  password?: string
+}
+
 export interface LoginResponse {
   token: string
   user: SessionUser
