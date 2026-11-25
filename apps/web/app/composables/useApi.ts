@@ -7,6 +7,7 @@ interface ApiResponse<T> {
 interface ApiErrorBody {
   error?: {
     message?: string
+    details?: { path: string; message: string }[]
   }
 }
 
@@ -52,6 +53,8 @@ export function useApi() {
 export function readableError(error: unknown) {
   if (typeof error === 'object' && error !== null && 'data' in error) {
     const body = (error as { data?: ApiErrorBody }).data
+    const detail = body?.error?.details?.[0]?.message
+    if (detail) return detail
     if (body?.error?.message) return body.error.message
   }
   return 'No se pudo conectar con la API. Revisa que esté encendida.'
