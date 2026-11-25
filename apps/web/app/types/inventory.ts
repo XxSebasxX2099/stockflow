@@ -28,6 +28,13 @@ export interface ProductInput {
   min_stock: number
 }
 
+export interface ProductUpdate {
+  name?: string
+  description?: string
+  category_id?: number
+  min_stock?: number
+  active?: boolean
+}
 export interface CategoryInput {
   name: string
   description: string

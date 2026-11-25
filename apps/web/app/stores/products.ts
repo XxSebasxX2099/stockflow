@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import type { Product, ProductInput } from '~/types/inventory'
+import type { Product, ProductInput, ProductUpdate } from '~/types/inventory'
 
 export const useProductsStore = defineStore('products', () => {
   const api = useApi()
@@ -10,6 +10,10 @@ export const useProductsStore = defineStore('products', () => {
   const error = ref('')
 
   let lastRequest = 0
+
+  function byName(a: Product, b: Product) {
+    return a.name.localeCompare(b.name)
+  }
 
   async function load(search = '') {
     const request = ++lastRequest
@@ -27,9 +31,15 @@ export const useProductsStore = defineStore('products', () => {
 
   async function create(input: ProductInput) {
     const product = await api.post<Product>('/products', input)
-    items.value = [...items.value, product].sort((a, b) => a.name.localeCompare(b.name))
+    items.value = [...items.value, product].sort(byName)
     return product
   }
 
-  return { items, loading, error, load, create }
+  async function update(id: number, input: ProductUpdate) {
+    const product = await api.patch<Product>(`/products/${id}`, input)
+    items.value = items.value.map((item) => (item.id === id ? product : item)).sort(byName)
+    return product
+  }
+
+  return { items, loading, error, load, create, update }
 })
