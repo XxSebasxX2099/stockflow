@@ -1,12 +1,22 @@
 import { z } from 'zod'
-import { rejectUnknownFields } from '../../shared/validation.js'
+import { idParam, rejectUnknownFields } from '../../shared/validation.js'
 
-export const categoryIdSchema = z.coerce.number().int().positive()
+export const categoryIdSchema = idParam('La categoría no es válida')
+
+const nameSchema = z
+  .string({ error: 'Escribe el nombre' })
+  .trim()
+  .min(2, 'El nombre debe tener al menos 2 caracteres')
+  .max(80, 'El nombre no puede pasar de 80 caracteres')
+const descriptionSchema = z
+  .string({ error: 'La descripción debe ser texto' })
+  .trim()
+  .max(255, 'La descripción no puede pasar de 255 caracteres')
 
 export const createCategorySchema = z.strictObject(
   {
-    name: z.string().trim().min(2).max(80),
-    description: z.string().trim().max(255).default(''),
+    name: nameSchema,
+    description: descriptionSchema.default(''),
   },
   { error: rejectUnknownFields },
 )
@@ -14,8 +24,8 @@ export const createCategorySchema = z.strictObject(
 export const updateCategorySchema = z
   .strictObject(
     {
-      name: z.string().trim().min(2).max(80),
-      description: z.string().trim().max(255),
+      name: nameSchema,
+      description: descriptionSchema,
     },
     { error: rejectUnknownFields },
   )
@@ -25,7 +35,7 @@ export const updateCategorySchema = z
   })
 
 export const listCategoriesSchema = z.object({
-  search: z.string().trim().max(100).optional(),
+  search: z.string().trim().max(100, 'La búsqueda no puede pasar de 100 caracteres').optional(),
 })
 
 export type CreateCategoryInput = z.infer<typeof createCategorySchema>
