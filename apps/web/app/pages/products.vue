@@ -67,8 +67,11 @@ async function toggleActive(product: Product) {
   }
 }
 
-function isLow(product: Product) {
-  return product.min_stock > 0 && product.stock <= product.min_stock
+function stateOf(product: Product) {
+  if (!product.active) return 'inactivo'
+  if (product.stock === 0) return 'agotado'
+  if (product.min_stock > 0 && product.stock <= product.min_stock) return 'bajo'
+  return 'disponible'
 }
 </script>
 
@@ -102,8 +105,11 @@ function isLow(product: Product) {
     </p>
 
     <div class="mb-5 max-w-sm">
-      <label class="etiqueta" for="product-search">Buscar por nombre o SKU</label>
-      <input id="product-search" v-model="search" class="campo" type="search" autocomplete="off">
+      <label class="etiqueta" for="category-search">Buscar por nombre</label>
+      <input id="category-search" v-model="search" class="campo" type="search" autocomplete="off">
+      <p class="mt-1 h-5 text-sm text-acero" role="status">
+        {{ store.loading && store.items.length > 0 ? 'Buscando…' : '' }}
+      </p>
     </div>
 
     <div v-if="store.error" class="panel p-6" role="alert">
@@ -154,10 +160,16 @@ function isLow(product: Product) {
               {{ product.stock }}
             </td>
             <td class="px-5 py-3 text-right text-acero">{{ product.min_stock }}</td>
-            <td class="px-5 py-3">
-              <span v-if="!product.active" class="text-acero">Inactivo</span>
+                        <td class="px-5 py-3">
+              <span v-if="stateOf(product) === 'inactivo'" class="text-acero">Inactivo</span>
               <span
-                v-else-if="isLow(product)"
+                v-else-if="stateOf(product) === 'agotado'"
+                class="inline-block rounded-sm border-2 border-alerta px-2 py-0.5 text-sm font-semibold text-alerta"
+              >
+                Agotado
+              </span>
+              <span
+                v-else-if="stateOf(product) === 'bajo'"
                 class="inline-block rounded-sm bg-montacargas px-2 py-0.5 text-sm font-semibold"
               >
                 Stock bajo
