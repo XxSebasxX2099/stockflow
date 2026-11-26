@@ -76,6 +76,9 @@ function onSaved(category: Category, created: boolean) {
     <div class="mb-5 max-w-sm">
       <label class="etiqueta" for="category-search">Buscar por nombre</label>
       <input id="category-search" v-model="search" class="campo" type="search" autocomplete="off">
+      <p class="mt-1 h-5 text-sm text-acero" role="status">
+        {{ store.loading && store.items.length > 0 ? 'Buscando…' : '' }}
+      </p>
     </div>
 
     <div v-if="store.error" class="panel p-6" role="alert">
