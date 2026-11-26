@@ -105,8 +105,8 @@ function stateOf(product: Product) {
     </p>
 
     <div class="mb-5 max-w-sm">
-      <label class="etiqueta" for="category-search">Buscar por nombre</label>
-      <input id="category-search" v-model="search" class="campo" type="search" autocomplete="off">
+      <label class="etiqueta" for="product-search">Buscar por nombre o SKU</label>
+      <input id="product-search" v-model="search" class="campo" type="search" autocomplete="off">
       <p class="mt-1 h-5 text-sm text-acero" role="status">
         {{ store.loading && store.items.length > 0 ? 'Buscando…' : '' }}
       </p>
@@ -160,7 +160,7 @@ function stateOf(product: Product) {
               {{ product.stock }}
             </td>
             <td class="px-5 py-3 text-right text-acero">{{ product.min_stock }}</td>
-                        <td class="px-5 py-3">
+            <td class="px-5 py-3">
               <span v-if="stateOf(product) === 'inactivo'" class="text-acero">Inactivo</span>
               <span
                 v-else-if="stateOf(product) === 'agotado'"
