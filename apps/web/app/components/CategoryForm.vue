@@ -58,7 +58,7 @@ async function submit() {
       {{ category ? 'Editar categoría' : 'Nueva categoría' }}
     </h2>
     <p class="mt-1 text-acero">
-      El nombre no se puede repetir, aunque cambien las mayúsculas.
+      El nombre no se puede repetir, aunque cambien las mayúsculas o los acentos.
     </p>
 
     <div class="mt-5 grid gap-5 md:grid-cols-2">
