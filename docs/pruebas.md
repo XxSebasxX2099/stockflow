@@ -28,7 +28,7 @@ Se hicieron contra la API y la base de datos reales, levantadas con Docker, usan
 | Sesión | Sin token o con token falso | 401 | Correcto |
 | Permisos | El almacenista intenta crear o editar productos o categorías | 403 | Correcto |
 | Usuarios | Crear un usuario con un correo repetido en otras mayúsculas | 409 | Correcto |
-| Usuarios | Desactivar a un usuario | No puede iniciar sesión, su token deja de servir y no registra movimientos | Correcto |
+| Usuarios | Desactivar a un usuario | No puede iniciar sesión, la web lo saca y no puede registrar movimientos | Correcto |
 | Usuarios | Un administrador intenta desactivarse o quitarse el rol | La API lo rechaza | Correcto |
 | Categorías | Nombre repetido con otras mayúsculas | 409 | Correcto |
 | Alertas y reporte | Agotados más stock bajo del reporte contra el total de alertas | Los números coinciden | Correcto |
@@ -44,20 +44,6 @@ Se hicieron contra la API y la base de datos reales, levantadas con Docker, usan
 - Si la API está apagada, las pantallas muestran un mensaje claro con un botón para intentar de nuevo.
 - Las tablas hacen scroll en pantallas angostas sin romper la página.
 
-## Producción
-
-Revisión del sitio publicado en Netlify con la API en Render.
-
-| Prueba | Resultado |
-| --- | --- |
-| La API responde en `/api/health` y `/api/health/db` | Correcto |
-| Sin sesión el sitio manda al inicio de sesión | Correcto |
-| Inicio de sesión del administrador | Correcto |
-| Crear una categoría y un producto | Correcto |
-| Registrar una entrada y una salida, y ver el kardex | Correcto |
-| El almacenista no ve los botones de crear ni la sección Usuarios | Correcto |
-| Sin errores de CORS en la consola del navegador | Correcto |
-
 ## Cómo repetirlas
 
 ```bash
@@ -66,3 +52,9 @@ npm install
 npm run db:seed
 npm test
 ```
+
+## Limitaciones conocidas
+
+- Las pruebas automáticas no usan una base de datos real. Esa parte se cubrió con las pruebas manuales de arriba.
+- Un usuario desactivado no puede iniciar sesión ni registrar movimientos, pero su token sigue sirviendo para consultar hasta que vence, a las 8 horas.
+- La búsqueda no ignora los acentos: buscar "lapiz" no encuentra "Lápiz".
