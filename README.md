@@ -60,10 +60,14 @@ apps/
     tests/        pruebas de la API
   web/          sitio en Nuxt
 database/
-  migrations/   cambios a la base en orden 001, 002, 003
+  migrations/   cambios a la base en orden, del 001 al 004
 docker/         Dockerfile de la API, Dockerfile de la web y configuración de nginx
 docs/
+  uso.md        guía de uso de cada pantalla
   api.md        lista completa de rutas de la API
+  backlog.md    tareas del equipo por semana
+  pruebas.md    evidencias de las pruebas
+  img/          capturas de la guía y de las pruebas
 compose.yaml    entorno local con la base, la API y la web
 render.yaml     configuración de Render
 netlify.toml    configuración de Netlify
@@ -218,6 +222,11 @@ Lo que se mergea a `main` se publica solo en los dos servicios.
 
 Nadie sube cambios directo a `main` ni a `develop`. Todo entra por PR, la otra persona lo revisa y lo aprueba, y quien lo hizo le da merge. Las ramas no se borran después del merge.
 
-## Mejoras pendientes
+## Más documentación
 
-- Evitar categorías repetidas que solo cambian en acentos, como "Electronica" y "Electrónica". Está en el issue #17.
+| Documento | Qué tiene |
+|---|---|
+| [Guía de uso](docs/uso.md) | Cómo usar cada pantalla, con capturas y un recorrido para la demostración |
+| [API](docs/api.md) | Cada ruta con sus filtros, reglas, errores y ejemplos |
+| [Backlog](docs/backlog.md) | Las tareas de cada semana, quién las hizo y en qué rama, y las mejoras futuras |
+| [Pruebas](docs/pruebas.md) | Las pruebas automáticas, manuales, en pantalla y en producción |
