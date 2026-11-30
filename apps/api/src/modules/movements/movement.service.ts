@@ -9,8 +9,8 @@ export function listMovements(filters: ListMovementsFilters) {
 
 export async function registerMovement(data: CreateMovementInput, userId: number) {
   const id = await withTransaction(async (client) => {
-    if (!(await movementRepository.userExists(client, userId))) {
-      throw new AppError(404, 'Usuario no encontrado')
+    if (!(await movementRepository.isActiveUser(client, userId))) {
+      throw new AppError(403, 'Tu usuario está desactivado, habla con el administrador')
     }
 
     const product = await movementRepository.lockProduct(client, data.product_id)

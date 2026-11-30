@@ -1,5 +1,3 @@
-import type { st } from "vue-router/dist/index-C9OR5_k_.js"
-
 export interface Category {
   id: number
   name: string
@@ -30,6 +28,13 @@ export interface ProductInput {
   min_stock: number
 }
 
+export interface ProductUpdate {
+  name?: string
+  description?: string
+  category_id?: number
+  min_stock?: number
+  active?: boolean
+}
 export interface CategoryInput {
   name: string
   description: string
@@ -56,4 +61,17 @@ export interface MovementInput {
   type: MovementType
   quantity: number
   note?: string
+}
+
+export type AlertLevel = 'agotado' | 'bajo'
+
+export interface StockAlert {
+  id: number
+  sku: string
+  name: string
+  category_name: string
+  stock: number
+  min_stock: number
+  missing: number
+  level: AlertLevel
 }

@@ -1,4 +1,5 @@
 import { pool } from '../../db.js'
+import { likePattern } from '../../shared/validation.js'
 import type {
   CreateCategoryInput,
   ListCategoriesFilters,
@@ -24,7 +25,7 @@ export async function findAll(filters: ListCategoriesFilters) {
   let where = ''
 
   if (filters.search) {
-    values.push(`%${filters.search}%`)
+    values.push(likePattern(filters.search))
     where = `WHERE c.name ILIKE $${values.length}`
   }
 

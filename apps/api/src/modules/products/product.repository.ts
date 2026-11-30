@@ -1,4 +1,5 @@
 import { pool } from '../../db.js'
+import { likePattern } from '../../shared/validation.js'
 import type { CreateProductInput, ListProductsFilters, UpdateProductInput } from './product.schema.js'
 
 export interface Product {
@@ -27,7 +28,7 @@ export async function findAll(filters: ListProductsFilters) {
   const values: unknown[] = []
 
   if (filters.search) {
-    values.push(`%${filters.search}%`)
+    values.push(likePattern(filters.search))
     conditions.push(`(p.name ILIKE $${values.length} OR p.sku ILIKE $${values.length})`)
   }
   if (filters.category_id) {

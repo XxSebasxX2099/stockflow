@@ -27,12 +27,25 @@ services:
       - "${API_PORT:-4000}:4000"
     environment:
       PORT: "4000"
-      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000,http://localhost:8080}
       DATABASE_URL: postgresql://${POSTGRES_USER:-stockflow}:${POSTGRES_PASSWORD:-stockflow_dev}@postgres:5432/${POSTGRES_DB:-stockflow}
       JWT_SECRET: ${JWT_SECRET:-clave-de-desarrollo-local-no-usar-en-produccion}
     depends_on:
       postgres:
         condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        NUXT_PUBLIC_API_BASE: ${WEB_API_BASE:-http://localhost:4000}
+    container_name: stockflow-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - api
 
 volumes:
   stockflow_pgdata:

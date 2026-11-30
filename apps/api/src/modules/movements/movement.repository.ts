@@ -62,8 +62,8 @@ export async function findById(id: number) {
   return rows[0] ?? null
 }
 
-export async function userExists(client: PoolClient, id: number) {
-  const { rowCount } = await client.query('SELECT 1 FROM users WHERE id = $1', [id])
+export async function isActiveUser(client: PoolClient, id: number) {
+  const { rowCount } = await client.query('SELECT 1 FROM users WHERE id = $1 AND active', [id])
   return (rowCount ?? 0) > 0
 }
 

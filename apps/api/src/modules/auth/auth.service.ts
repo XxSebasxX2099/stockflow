@@ -13,6 +13,9 @@ export async function login(data: LoginInput) {
   if (!user || !passwordMatches) {
     throw new AppError(401, INVALID_LOGIN)
   }
+  if (!user.active) {
+    throw new AppError(403, 'Tu usuario está desactivado, habla con el administrador')
+  }
 
   const { password_hash: _hash, ...publicUser } = user
   const token = signToken({ id: user.id, name: user.name, role: user.role })
@@ -21,7 +24,7 @@ export async function login(data: LoginInput) {
 
 export async function getCurrentUser(id: number) {
   const user = await authRepository.findById(id)
-  if (!user) {
+  if (!user || !user.active) {
     throw new AppError(401, 'La sesión ya no es válida, vuelve a iniciar sesión')
   }
   return user
