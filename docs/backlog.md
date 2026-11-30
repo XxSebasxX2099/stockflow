@@ -39,7 +39,7 @@ Historias y tareas del equipo, con quién las hizo y en qué rama. Cada tarea fu
 | API de usuarios (alta, edición, activar y desactivar) | Sebastián | feature/users-api | Hecho |
 | Pantalla de usuarios | Sebastián | feature/users-web | Hecho |
 | Reporte de inventario con descarga en CSV | Sebastián | feature/inventory-report | Hecho |
-| CSV seguro para Excel | Sebastián | (revisar nombre) | Hecho |
+| CSV seguro para Excel | Sebastián | fix/csv-export | Hecho |
 | Validaciones de la API: números grandes y comodines en la búsqueda | Sebastián | fix/api-validations | Hecho |
 | Web en Docker con nginx | Sebastián | feature/web-docker | Hecho |
 | README y guía de la API | Sebastián | docs/readme-api | Hecho |
@@ -49,7 +49,7 @@ Historias y tareas del equipo, con quién las hizo y en qué rama. Cada tarea fu
 | Categorías sin repetirse por acentos | Mónica | fix/categories-acentos | Hecho |
 | Guía de uso con capturas | Mónica | docs/uso | Hecho |
 | Backlog | Mónica | docs/backlog | Hecho |
-| Evidencias de pruebas | Mónica | docs/pruebas | Pendiente |
+| Evidencias de pruebas | Mónica | docs/pruebas | Hecho |
 
 ## Mejoras futuras
 
