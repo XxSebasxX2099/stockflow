@@ -45,7 +45,7 @@ Es el catálogo. La tabla muestra el SKU, el nombre, la categoría, la existenci
 Sirven para agrupar los productos. La tabla muestra cuántos productos tiene cada categoría.
 
 - **Buscar:** por nombre.
-- **Nueva categoría y Editar (administrador):** nombre y descripción opcional. No se pueden repetir nombres.
+- **Nueva categoría y Editar (administrador):** nombre y descripción opcional. No se pueden repetir nombres, aunque cambien las mayúsculas o los acentos.
 
 ![Pantalla de categorías](img/categorias.png)
 
