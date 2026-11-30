@@ -133,7 +133,7 @@ onMounted(() => {
 
       <template v-else>
         <h2 v-if="!categoryId" class="mb-3 font-display text-2xl font-semibold">Por categoría</h2>
-        <div v-if="!categoryId" class="panel mb-8 overflow-x-auto">
+        <div v-if="!categoryId" class="panel relative mb-8 overflow-x-auto">
           <table class="w-full min-w-[560px] text-left">
             <thead class="border-b border-linea text-sm text-acero">
               <tr>
@@ -161,7 +161,7 @@ onMounted(() => {
         </div>
 
         <h2 class="mb-3 font-display text-2xl font-semibold">Existencias por producto</h2>
-        <div class="panel overflow-x-auto">
+        <div class="panel relative overflow-x-auto">
           <table class="w-full min-w-[640px] text-left">
             <thead class="border-b border-linea text-sm text-acero">
               <tr>

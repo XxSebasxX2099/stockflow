@@ -9,6 +9,7 @@ const store = useMovementsStore()
 
 const productId = ref(0)
 const type = ref<'' | MovementType>('')
+const starting = ref(true)
 
 const selected = computed(() => products.items.find((product) => product.id === productId.value))
 
@@ -23,6 +24,7 @@ onMounted(async () => {
     productId.value = fromLink
   }
   reload()
+  starting.value = false
 })
 
 onBeforeUnmount(() => store.clear())
@@ -75,7 +77,7 @@ function formatDate(value: string) {
       <button type="button" class="btn-secundario mt-4" @click="reload">Intentar de nuevo</button>
     </div>
 
-    <p v-else-if="store.loading && store.items.length === 0" class="text-acero">
+    <p v-else-if="(starting || store.loading) && store.items.length === 0" class="text-acero">
       Cargando movimientos…
     </p>
 
@@ -87,7 +89,7 @@ function formatDate(value: string) {
     </div>
 
     <template v-else>
-      <div class="panel overflow-x-auto">
+      <div class="panel relative overflow-x-auto">
         <table class="w-full min-w-[720px] text-left">
           <thead class="border-b border-linea text-sm text-acero">
             <tr>

@@ -47,7 +47,7 @@ onMounted(() => store.load())
         Con existencia baja: <strong class="text-tinta">{{ low }}</strong>.
       </p>
 
-      <div class="panel overflow-x-auto">
+      <div class="panel relative overflow-x-auto">
         <table class="w-full min-w-[720px] text-left">
           <thead class="border-b border-linea text-sm text-acero">
             <tr>
