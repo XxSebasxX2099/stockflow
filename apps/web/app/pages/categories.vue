@@ -102,7 +102,7 @@ function onSaved(category: Category, created: boolean) {
       </p>
     </div>
 
-    <div v-else class="panel overflow-x-auto">
+    <div v-else class="panel relative overflow-x-auto">
       <table class="w-full min-w-[520px] text-left">
         <thead class="border-b border-linea text-sm text-acero">
           <tr>
