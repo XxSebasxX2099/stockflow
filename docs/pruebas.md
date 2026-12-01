@@ -44,6 +44,30 @@ Se hicieron contra la API y la base de datos reales, levantadas con Docker, usan
 - Si la API está apagada, las pantallas muestran un mensaje claro con un botón para intentar de nuevo.
 - Las tablas hacen scroll en pantallas angostas sin romper la página.
 
+## Producción
+
+Revisión del sitio publicado en Netlify con la API en Render, después de pasar develop a main el 29 de noviembre de 2026.
+
+| Prueba | Quién | Resultado |
+| --- | --- | --- |
+| Render aplica las migraciones 003 y 004 y el servicio queda Live | Sebastián | Correcto |
+| Netlify publica la versión de main | Sebastián | Correcto |
+| Categorías de producción sin repetirse por acentos antes de la migración 004 | Sebastián | Correcto |
+| Inicio de sesión del administrador con el servidor despertando | Sebastián | Correcto |
+| Crear, editar, desactivar y volver a activar un usuario | Sebastián | Correcto |
+| Editar y desactivar productos | Sebastián | Correcto |
+| Registrar entradas y verlas en el kardex con su saldo | Sebastián | Correcto |
+| Agotados más stock bajo del reporte igual al total de alertas | Sebastián | Correcto |
+| CSV del reporte abre en Excel con acentos | Sebastián | Correcto |
+| El almacenista no ve Usuarios ni los botones de crear y editar | Sebastián | Correcto |
+| El almacenista que escribe /users vuelve al inicio | Sebastián | Correcto |
+| Un movimiento del almacenista queda a su nombre en el kardex | Sebastián | Correcto |
+| Sin errores de CORS en la consola del navegador | Sebastián | Correcto |
+| Salida mayor a la existencia se rechaza con Stock insuficiente | Sebastián | Correcto |
+| Categoría repetida con otras mayúsculas se rechaza | Sebastián | Correcto |
+| Recorrido completo de la demostración: categoría, producto, entrada, salida, rechazo por existencia, alertas, kardex y reporte por categoría | Sebastián | Correcto |
+| El sitio se puede usar desde el celular (se corrigió el ancho de la página en fix/mobile-layout) | Sebastián | Correcto |
+
 ## Cómo repetirlas
 
 ```bash
