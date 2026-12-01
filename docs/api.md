@@ -191,7 +191,7 @@ Solo admin.
 { "name": "Oficina", "description": "Material de oficina" }
 ```
 
-El nombre va de 2 a 80 caracteres y no se puede repetir aunque cambien las mayúsculas. La descripción es opcional, hasta 255 caracteres.
+El nombre va de 2 a 80 caracteres y no se puede repetir aunque cambien las mayúsculas o los acentos. Si ya existe Electrónica, crear electronica o ELECTRONICA responde 409. La ñ sí cuenta como letra distinta. La descripción es opcional, hasta 255 caracteres.
 
 ## Movimientos
 
