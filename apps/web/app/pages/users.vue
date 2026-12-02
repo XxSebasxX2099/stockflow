@@ -93,7 +93,7 @@ async function toggleActive(user: ManagedUser) {
 
     <p v-else-if="store.loading && store.items.length === 0" class="text-acero">Cargando usuarios…</p>
 
-    <div v-else class="panel overflow-x-auto">
+    <div v-else class="panel relative overflow-x-auto">
       <table class="w-full min-w-[640px] text-left">
         <thead class="border-b border-linea text-sm text-acero">
           <tr>
